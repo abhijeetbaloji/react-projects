@@ -1,0 +1,31 @@
+import "./App.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { useState } from "react";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Sidebar from "./components/Sidebar";
+import CreatePost from "./components/CreatePost";
+import PostList from "./components/PostList";
+
+function App() {
+  const [selectedTab, setSelectedTab] = useState("Home");
+
+  return (
+    <div className="app-container d-flex">
+      {/* Sidebar */}
+      <Sidebar selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
+
+      {/* Main content */}
+      <div className="content flex-grow-1">
+        <Header />
+
+        {/* Conditional rendering based on selected tab */}
+        {selectedTab === "Home" ? <PostList /> : <CreatePost />}
+
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
+export default App;
